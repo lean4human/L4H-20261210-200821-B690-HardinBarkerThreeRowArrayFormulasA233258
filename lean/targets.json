@@ -24,6 +24,30 @@
           "value": "该递推式由前五项确定后续各项，有理生成函数则给出整个数列的统一精确表达式。"
         }
       },
+      "review": {
+        "boundary_cases": "The recurrence starts at width six. Width one has no bonds, and width zero contributes a zero coefficient to the formal series.",
+        "correspondence": {
+          "conclusion": "The two conjuncts assert the specified integer recurrence and the full denominator-cleared power-series identity.",
+          "correspondence": "The substitution k+6 reaches every required width. The denominator has a formal inverse over the integers by its constant coefficient of one.",
+          "definitions": "The target counts all three-row arrays over the six labels that satisfy the top-left, bond and row-major predicates.",
+          "hypotheses": "Widths are positive for the reported count, the recurrence starts above five, and legality imposes the original normalization and adjacency conditions.",
+          "reviewer": "site-review-8vXLdwe5pyuI1qO_Naqtg1HaqxuM3jHOch3i9jQSH-w",
+          "scope": "The two separately stated formulas share the A233258 count. The pinned declaration covers both statements in the positive direction.",
+          "source_statement": "The OEIS A233258 NAME and OFFSET fix the count. FORMULA lines 232 and 234 state the recurrence and the rational ordinary generating function."
+        },
+        "dependencies": "The target imports Mathlib. The proof adapter cites the fixed Trureturing declaration and identifies its literal count with the frozen count.",
+        "domains": "Rows and columns use Fin 3 and Fin n, with entries in Fin 6. Counts start as natural numbers and become integers in the formulas.",
+        "evidence": {
+          "audit_sha256": "975c319b6a0f954d98fe150347d35b58715ab2a0be8c5b6886fd6ad752b8ec91",
+          "owner_pull_request": 1,
+          "proposal_sha256": "21db0bbf673def93f63f7a6dda07b6bb68e863ac0da44c26f2a4ba9b621b2254"
+        },
+        "nonvacuity": "The source lists legal arrays at width three, and its first two reported counts are eleven and one hundred thirty-six.",
+        "preparer": "site-publication-ae2f5d06af4dd14a6a80e44d700b14deab5ef47d",
+        "reviewer": "site-review-8vXLdwe5pyuI1qO_Naqtg1HaqxuM3jHOch3i9jQSH-w",
+        "source_sha256": "261efb5b5e0d7e6cd75cbd26727a8a9efb524de1980d19ac0f8f37ab36f369ed",
+        "target_digest": "e19f44fe55402d79215c52d87ecd37329950caf07102ed37fb92a524ce829abc"
+      },
       "source": {
         "authors": [
           "R. H. Hardin",
@@ -35,7 +59,7 @@
         "revision": "ae2f5d06af4dd14a6a80e44d700b14deab5ef47d",
         "sha256": "261efb5b5e0d7e6cd75cbd26727a8a9efb524de1980d19ac0f8f37ab36f369ed"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e19f44fe55402d79215c52d87ecd37329950caf07102ed37fb92a524ce829abc"
     }
   }
