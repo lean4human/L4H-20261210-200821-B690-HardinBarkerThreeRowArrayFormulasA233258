@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-200821-B690-HardinBarkerThreeRowArrayFormulasA233258",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, let $a(n)$ count the $3\\times n$ arrays defined below. Determine whether both empirical formulas recorded in OEIS A233258 hold.\n\n1. Hardin’s recurrence holds for every integer $n>5$.\n\n$$\na(n)=48a(n-1)-448a(n-2)+1024a(n-3).\n$$\n\n2. Barker’s ordinary generating function $F(x)=\\sum_{n\\ge 1}a(n)x^n$ satisfies the following identity.\n\n$$\nF(x)=\\frac{x(11-392x+3072x^2-8192x^3+16384x^4)}{(1-8x)(1-40x+128x^2)}.\n$$",
+          "title": "Hardin’s recurrence and Barker’s generating function for three-row arrays (OEIS A233258)",
+          "value": "The recurrence determines every term after the first five. The rational generating function gives a single exact expression for the full sequence."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，令 $a(n)$ 为满足下述条件的 $3\\times n$ 数组个数。OEIS A233258 记载的以下两个经验公式是否成立？\n\n1. 对每个整数 $n>5$，Hardin 的递推式成立。\n\n$$\na(n)=48a(n-1)-448a(n-2)+1024a(n-3).\n$$\n\n2. Barker 的普通生成函数 $F(x)=\\sum_{n\\ge 1}a(n)x^n$ 满足下式。\n\n$$\nF(x)=\\frac{x(11-392x+3072x^2-8192x^3+16384x^4)}{(1-8x)(1-40x+128x^2)}.\n$$",
+          "title": "三行数组计数的 Hardin 递推式与 Barker 生成函数（OEIS A233258）",
+          "value": "该递推式由前五项确定后续各项，有理生成函数则给出整个数列的统一精确表达式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin",
+          "Colin Barker"
+        ],
+        "locator": "OEIS A233258. FORMULA, the empirical recurrence and empirical ordinary generating function. NAME and OFFSET specify the array count and its indexing.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin supplied the array count and the empirical recurrence. Colin Barker supplied the empirical generating function on 11 October 2018. Trureturing’s fixed Lean theorem proves both identities for the normalized three-row arrays.",
+        "revision": "ae2f5d06af4dd14a6a80e44d700b14deab5ef47d",
+        "sha256": "261efb5b5e0d7e6cd75cbd26727a8a9efb524de1980d19ac0f8f37ab36f369ed"
+      },
+      "state": "preparing",
+      "target_digest": "e19f44fe55402d79215c52d87ecd37329950caf07102ed37fb92a524ce829abc"
+    }
+  }
 }
