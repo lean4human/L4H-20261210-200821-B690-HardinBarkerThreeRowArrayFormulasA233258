@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Rows and columns are numbered from zero, and each entry is in $\\{0,1,2,3,4,5\\}$. The top-left entry is $0$. For any horizontally adjacent pair $(r,j),(r,j+1)$ or antidiagonally adjacent pair $(r,j+1),(r+1,j)$, the two entries are distinct and their sum is different from $5$.\n\nRead rows from top to bottom and each row from left to right. Every occurrence of $2$, $3$ or $4$ has an earlier $1$, and every occurrence of $3$ has an earlier $2$. Colours may be absent. Count each array satisfying the stated rules once.",
+      "id": "array-count",
+      "lean_fragment": "def hardinA233258Count (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin 3 × Fin n → Fin 6 => hardinA233258Legal A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Rows and columns are numbered from zero, and each entry is in $\\{0,1,2,3,4,5\\}$. The top-left entry is $0$. For any horizontally adjacent pair $(r,j),(r,j+1)$ or antidiagonally adjacent pair $(r,j+1),(r+1,j)$, the two entries are distinct and their sum is different from $5$.",
+      "id": "top-left-and-bonds",
+      "lean_fragment": "def hardinA233258Legal {n : ℕ} (A : Fin 3 × Fin n → Fin 6) : Prop :=\n  (∃ j : Fin n, j.val = 0 ∧ A (0, j) = 0) ∧\n    (∀ (j : Fin n) (h : j.val + 1 < n) (r s : Fin 3),\n      (r = s ∨ r.val = s.val + 1) →\n      A (r, j) ≠ A (s, ⟨j.val + 1, h⟩) ∧\n        (A (r, j)).val + (A (s, ⟨j.val + 1, h⟩)).val ≠ 5) ∧\n    hardinA233258Normal A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read rows from top to bottom and each row from left to right. Every occurrence of $2$, $3$ or $4$ has an earlier $1$, and every occurrence of $3$ has an earlier $2$. Colours may be absent. Count each array satisfying the stated rules once.",
+      "id": "row-major-normalization",
+      "lean_fragment": "def hardinA233258Normal {n : ℕ} (A : Fin 3 × Fin n → Fin 6) : Prop :=\n  ∀ p,\n    ((A p = 2 ∨ A p = 3 ∨ A p = 4) →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 1) ∧\n    (A p = 3 →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. Hardin’s recurrence holds for every integer $n>5$.\n\n$$\na(n)=48a(n-1)-448a(n-2)+1024a(n-3).\n$$",
+      "id": "hardin-recurrence",
+      "lean_fragment": "  (∀ n : ℕ, (hardinA233258Count (n + 6) : ℤ) =\n    48 * (hardinA233258Count (n + 5) : ℤ) -\n      448 * (hardinA233258Count (n + 4) : ℤ) +\n      1024 * (hardinA233258Count (n + 3) : ℤ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. Barker’s ordinary generating function $F(x)=\\sum_{n\\ge 1}a(n)x^n$ satisfies the following identity.\n\n$$\nF(x)=\\frac{x(11-392x+3072x^2-8192x^3+16384x^4)}{(1-8x)(1-40x+128x^2)}.\n$$",
+      "id": "barker-generating-function",
+      "lean_fragment": "  (1 - 8 * X) * (1 - 40 * X + 128 * X^2) *\n    (PowerSeries.mk fun n => (hardinA233258Count n : ℤ)) =\n      X * (11 - 392 * X + 3072 * X^2 - 8192 * X^3 + 16384 * X^4)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ae2f5d06af4dd14a6a80e44d700b14deab5ef47d",
+  "reading": {
+    "en": {
+      "contribution": "Lean states both empirical formulas for the literal normalized array count and encodes the generating function by clearing its invertible denominator.",
+      "credit": "R. H. Hardin gave the array count and empirical recurrence. Colin Barker supplied the empirical generating function on 11 October 2018. The fixed Trureturing result proves both identities.",
+      "motivation": "The recurrence determines all later counts from the first five terms. The rational generating function expresses the entire sequence in a single formal identity.",
+      "statement": "For each integer $n\\ge 1$, let $a(n)$ count the $3\\times n$ arrays defined below. Determine whether both empirical formulas recorded in OEIS A233258 hold.\n\n1. Hardin’s recurrence holds for every integer $n>5$.\n\n$$\na(n)=48a(n-1)-448a(n-2)+1024a(n-3).\n$$\n\n2. Barker’s ordinary generating function $F(x)=\\sum_{n\\ge 1}a(n)x^n$ satisfies the following identity.\n\n$$\nF(x)=\\frac{x(11-392x+3072x^2-8192x^3+16384x^4)}{(1-8x)(1-40x+128x^2)}.\n$$",
+      "title": "Hardin’s recurrence and Barker’s generating function for three-row arrays (OEIS A233258)"
+    },
+    "zh": {
+      "contribution": "Lean 对按原条件筛选得到的数组计数表述两条经验公式，并在整数形式幂级数环内乘去生成函数的可逆分母。",
+      "credit": "R. H. Hardin 给出数组计数与经验递推式。Colin Barker 于 2018 年 10 月 11 日给出经验生成函数。固定的 Trureturing 声明证明两个恒等式。",
+      "motivation": "递推式由前五项确定后续各项，有理普通生成函数用一个形式恒等式给出整个数列。",
+      "statement": "对每个整数 $n\\ge 1$，令 $a(n)$ 为满足下述条件的 $3\\times n$ 数组个数。OEIS A233258 记载的以下两个经验公式是否成立？\n\n1. 对每个整数 $n>5$，Hardin 的递推式成立。\n\n$$\na(n)=48a(n-1)-448a(n-2)+1024a(n-3).\n$$\n\n2. Barker 的普通生成函数 $F(x)=\\sum_{n\\ge 1}a(n)x^n$ 满足下式。\n\n$$\nF(x)=\\frac{x(11-392x+3072x^2-8192x^3+16384x^4)}{(1-8x)(1-40x+128x^2)}.\n$$",
+      "title": "三行数组计数的 Hardin 递推式与 Barker 生成函数（OEIS A233258）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-200821-B690-HardinBarkerThreeRowArrayFormulasA233258",
+  "review_scope": {
+    "boundary_cases": "The recurrence starts at width six. Width one has no bonds, and width zero contributes a zero coefficient to the formal series.",
+    "correspondence": {
+      "conclusion": "The two conjuncts assert the specified integer recurrence and the full denominator-cleared power-series identity.",
+      "correspondence": "The substitution k+6 reaches every required width. The denominator has a formal inverse over the integers by its constant coefficient of one.",
+      "definitions": "The target counts all three-row arrays over the six labels that satisfy the top-left, bond and row-major predicates.",
+      "hypotheses": "Widths are positive for the reported count, the recurrence starts above five, and legality imposes the original normalization and adjacency conditions.",
+      "reviewer": "site-review-8vXLdwe5pyuI1qO_Naqtg1HaqxuM3jHOch3i9jQSH-w",
+      "scope": "The two separately stated formulas share the A233258 count. The pinned declaration covers both statements in the positive direction.",
+      "source_statement": "The OEIS A233258 NAME and OFFSET fix the count. FORMULA lines 232 and 234 state the recurrence and the rational ordinary generating function."
+    },
+    "dependencies": "The target imports Mathlib. The proof adapter cites the fixed Trureturing declaration and identifies its literal count with the frozen count.",
+    "domains": "Rows and columns use Fin 3 and Fin n, with entries in Fin 6. Counts start as natural numbers and become integers in the formulas.",
+    "nonvacuity": "The source lists legal arrays at width three, and its first two reported counts are eleven and one hundred thirty-six.",
+    "preparer": "site-publication-ae2f5d06af4dd14a6a80e44d700b14deab5ef47d",
+    "reviewer": "site-review-8vXLdwe5pyuI1qO_Naqtg1HaqxuM3jHOch3i9jQSH-w",
+    "source_sha256": "261efb5b5e0d7e6cd75cbd26727a8a9efb524de1980d19ac0f8f37ab36f369ed",
+    "target_digest": "e19f44fe55402d79215c52d87ecd37329950caf07102ed37fb92a524ce829abc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin",
+      "Colin Barker"
+    ],
+    "locator": "OEIS A233258. FORMULA, the empirical recurrence and empirical ordinary generating function. NAME and OFFSET specify the array count and its indexing.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin supplied the array count and the empirical recurrence. Colin Barker supplied the empirical generating function on 11 October 2018. Trureturing’s fixed Lean theorem proves both identities for the normalized three-row arrays.",
+    "revision": "ae2f5d06af4dd14a6a80e44d700b14deab5ef47d",
+    "sha256": "261efb5b5e0d7e6cd75cbd26727a8a9efb524de1980d19ac0f8f37ab36f369ed"
+  },
+  "source_digest": "261efb5b5e0d7e6cd75cbd26727a8a9efb524de1980d19ac0f8f37ab36f369ed",
+  "sources": {
+    "README.md": {
+      "sha256": "261efb5b5e0d7e6cd75cbd26727a8a9efb524de1980d19ac0f8f37ab36f369ed"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef hardinA233258Normal {n : ℕ} (A : Fin 3 × Fin n → Fin 6) : Prop :=\n  ∀ p,\n    ((A p = 2 ∨ A p = 3 ∨ A p = 4) →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 1) ∧\n    (A p = 3 →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 2)\n\nprivate instance instDecidableHardinA233258Normal {n : ℕ}\n    (A : Fin 3 × Fin n → Fin 6) : Decidable (hardinA233258Normal A) :=\n  inferInstanceAs (Decidable (∀ _, (_ → _) ∧ (_ → _)))\n\ndef hardinA233258Legal {n : ℕ} (A : Fin 3 × Fin n → Fin 6) : Prop :=\n  (∃ j : Fin n, j.val = 0 ∧ A (0, j) = 0) ∧\n    (∀ (j : Fin n) (h : j.val + 1 < n) (r s : Fin 3),\n      (r = s ∨ r.val = s.val + 1) →\n      A (r, j) ≠ A (s, ⟨j.val + 1, h⟩) ∧\n        (A (r, j)).val + (A (s, ⟨j.val + 1, h⟩)).val ≠ 5) ∧\n    hardinA233258Normal A\n\nprivate instance instDecidableHardinA233258Legal {n : ℕ}\n    (A : Fin 3 × Fin n → Fin 6) : Decidable (hardinA233258Legal A) :=\n  inferInstanceAs (Decidable (_ ∧ _ ∧ _))\n\ndef hardinA233258Count (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin 3 × Fin n → Fin 6 => hardinA233258Legal A)).card\n\nopen PowerSeries in\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, (hardinA233258Count (n + 6) : ℤ) =\n    48 * (hardinA233258Count (n + 5) : ℤ) -\n      448 * (hardinA233258Count (n + 4) : ℤ) +\n      1024 * (hardinA233258Count (n + 3) : ℤ)) ∧\n  (1 - 8 * X) * (1 - 40 * X + 128 * X^2) *\n    (PowerSeries.mk fun n => (hardinA233258Count n : ℤ)) =\n      X * (11 - 392 * X + 3072 * X^2 - 8192 * X^3 + 16384 * X^4)\n",
+    "state": "preparing",
+    "target_digest": "e19f44fe55402d79215c52d87ecd37329950caf07102ed37fb92a524ce829abc"
+  },
+  "target_id": "proposition"
+}
