@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Width one has three cells and no bonds. At width zero the top-left condition has no witness, so the filter is empty.",
+      "clause": "array-count",
+      "conclusion": "Every legal assignment contributes one element to the finite set. The normalization encodes the source’s convention for the unlabelled count.",
+      "definitions": "The rectangle is Fin 3 times Fin n, the six labels are the values of Fin 6, and the count is the cardinality of the filtered finite universe.",
+      "dependencies": "The count uses the finite function type together with a decidable legality predicate and finite-set cardinality.",
+      "hypotheses": "The filter uses the anchored cell, two allowed bond directions and strict row-major normalization described in the source.",
+      "nonvacuity": "The all-zero array of width one passes the conditions. The OEIS table and pinned upstream initial values both give eleven arrays at width one.",
+      "quantifiers": "At each positive width the finite universe contains every assignment of a value to each of the three rows and each column.",
+      "scope_and_credit": "The A233258 NAME specifies the normalized count and the AUTHOR field credits Hardin. The OFFSET starts the reported counts at width one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound j+1<n keeps a bond within the last column. The row indices in Fin 3 keep antidiagonal bonds within the top and bottom boundaries.",
+      "clause": "top-left-and-bonds",
+      "conclusion": "The selected horizontal and antidiagonal pairs each exclude equal labels and complementary labels, matching the primary definition.",
+      "definitions": "Equal row indices give a horizontal bond. The left row one greater than the right row gives the pair (r,j+1) and (r+1,j).",
+      "dependencies": "The sum compares the underlying natural label values. On labels zero through five, sum five is exactly the complement condition.",
+      "hypotheses": "The upper-left value is zero and the two values at a bond must be distinct with natural-number sum different from five.",
+      "nonvacuity": "The width-three array with rows (0,1,5), (5,2,5) and (1,3,5) is the first displayed source example and satisfies all the required bonds.",
+      "quantifiers": "The top-left condition requires the column indexed zero. The bond constraints apply to every in-range pair of consecutive columns and each qualifying pair of rows.",
+      "scope_and_credit": "The anchor and pair exclusions come from Hardin’s A233258 NAME. The dossier at lines 24–26 records their precise coordinate interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last cell in one row precedes the first cell in the next. A trigger label at rank zero would have no earlier witness.",
+      "clause": "row-major-normalization",
+      "conclusion": "The comparisons encode the stated first-occurrence precedence and enter the count through the legality predicate.",
+      "definitions": "Increasing rank r times n plus j reads each row from left to right and the rows in order from top to bottom.",
+      "dependencies": "The frozen predicate has the identical body as the fixed HardinA233176Ladder.normal, used inside the upstream legality predicate.",
+      "hypotheses": "Each implication imposes an earlier witness when its trigger label occurs. A 3 triggers both requirements, and labels may be absent.",
+      "nonvacuity": "The first width-three OEIS example contains both earlier witnesses and omits label 4. The all-zero width-one array also satisfies the precedence.",
+      "quantifiers": "Every cell labelled 2, 3 or 4 requires a strictly earlier 1, and every cell labelled 3 also requires a strictly earlier 2.",
+      "scope_and_credit": "Hardin specifies the precedence in the OEIS NAME and uses it as part of the normalized colour count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=0 the current width is six and the preceding widths are five, four and three. All these counts have positive widths.",
+      "clause": "hardin-recurrence",
+      "conclusion": "The first conjunct uses lag coefficients 48, minus 448 and plus 1024, with the count at the current width equal to that expression.",
+      "definitions": "Each value is the filtered count at its indicated width, coerced to the integers before the recurrence arithmetic.",
+      "dependencies": "The statement corresponds to FORMULA line 232 and to the first component of the fixed upstream result after identifying the literal counts.",
+      "hypotheses": "The normalization and bond conditions enter through the count. The recurrence onset is the single restriction on indices.",
+      "nonvacuity": "The source lists the width-six count 220626944 and the three required predecessor counts, and the recurrence covers that first index.",
+      "quantifiers": "The source quantifies over all integer widths greater than five. Each is represented by k+6 for a natural number k.",
+      "scope_and_credit": "The empirical recurrence is attributed to R. H. Hardin. The entry is dated 6 December 2013 and the formula has no separately recorded date.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both sides of the Lean equality have zero constant coefficient. The coefficient at degree one equals eleven, the first reported term.",
+      "clause": "barker-generating-function",
+      "conclusion": "Multiplication by the denominator gives the second conjunct with the same factors, signed coefficients, powers and equality as Barker’s rational identity.",
+      "definitions": "PowerSeries.mk supplies the integer coefficients of the counted sequence and its formal indeterminate X represents the source variable x.",
+      "dependencies": "The denominator-cleared identity is the second component of the fixed result. Multiplication by the inverse denominator recovers the displayed fraction.",
+      "hypotheses": "At width zero the top-left condition has no column witness. The two denominator factors both have constant coefficient one.",
+      "nonvacuity": "The series has nonzero coefficient eleven at degree one. The denominator’s unit constant coefficient makes the fraction meaningful over the integers.",
+      "quantifiers": "The formal series has a coefficient for every natural degree. The first reported width is one and the degree-zero coefficient in Lean is zero.",
+      "scope_and_credit": "The second FORMULA line credits Colin Barker on 11 October 2018. Trureturing supplies the later proof of the complete identity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "21db0bbf673def93f63f7a6dda07b6bb68e863ac0da44c26f2a4ba9b621b2254",
+  "repository": "lean4human/L4H-20261210-200821-B690-HardinBarkerThreeRowArrayFormulasA233258",
+  "reviewer_operation": "site-review-8vXLdwe5pyuI1qO_Naqtg1HaqxuM3jHOch3i9jQSH-w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived A233258 NAME and OFFSET fix the normalized three-row count and its positive-width indexing. The two FORMULA entries are the recurrence for widths greater than five and the complete ordinary generating function. The README preserves both assertions and their respective authors. The two Lean conjuncts preserve the onset and the power-series identity with equivalent denominator clearing. The examples illustrate the array restrictions, and the sequence cross-references have their own domains. The counting bridge and the width-six certificate are steps in the registered proof.",
+  "source_digest": "261efb5b5e0d7e6cd75cbd26727a8a9efb524de1980d19ac0f8f37ab36f369ed",
+  "target_id": "proposition"
+}
